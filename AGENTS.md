@@ -1,0 +1,21 @@
+# AGENTS.md
+
+Manual que hay que leer antes de cada tarea en este repositorio.
+
+## Qué es
+
+Faro DS-ds, mi design system para Faro Ejercicio, la app de salud.
+
+## Tecnología
+
+- **Base:** React con TypeScript y Vite.
+- **Estilos:** Tailwind.
+- **Iconos:** Tabler Icons.
+- **Componentes:** los creamos desde cero, sin ninguna librería de componentes.
+
+## Cómo trabajamos
+
+- En español.
+- Siempre en una rama con PR, nunca directamente en `main`.
+- Explicando los cambios sin jerga.
+- Si cambia `package.json`, se actualiza `package-lock.json` en la misma PR.
