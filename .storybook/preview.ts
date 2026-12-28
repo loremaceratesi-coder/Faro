@@ -2,9 +2,9 @@ import type { Preview } from '@storybook/react-vite'
 import '../src/index.css'
 
 const preview: Preview = {
+  // Crea la página Docs de cada componente.
+  tags: ['autodocs'],
   parameters: {
-    // Cada historia enseña todas las variantes a la vez, así que no hay opciones que cambiar.
-    controls: { disable: true },
     options: { storySort: { order: ['Status', 'Componentes'] } },
   },
 }
