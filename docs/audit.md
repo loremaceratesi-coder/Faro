@@ -200,4 +200,4 @@ La serie 16, 20 y 24 está copiada en Button y en Input. Lo mismo pasa con las a
 
 - **Button no envía formularios por defecto.** Usa `type="button"`; para enviar hay que escribir `type="submit"`.
 - **`className` añade clases, pero no siempre gana a las del componente.** En un Button `md`, que lleva `px-4`, `px-8` funciona y `px-2` no, porque manda el orden de Tailwind y no el de escritura.
-- **En Input, pasar `aria-describedby` rompe el enlace con el mensaje.** Sustituye al que crea el componente, y los lectores de pantalla dejan de leer la ayuda o el error.
+- **En Input, `aria-describedby` se suma a la ayuda o al error.** En la versión auditada los sustituía y los lectores de pantalla dejaban de leerlos; se corrigió después.
