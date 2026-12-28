@@ -6,23 +6,23 @@ import type { Icon } from '@tabler/icons-react'
 const sizes = {
   sm: {
     input: 'h-8 text-sm',
-    padding: 'px-2.5',
-    iconPadding: 'pr-2.5 pl-8',
-    iconPosition: 'left-2.5',
+    padding: 'px-3',
+    iconPadding: 'pr-3 pl-9',
+    iconPosition: 'left-3',
     icon: 16,
   },
   md: {
     input: 'h-10 text-base',
-    padding: 'px-3',
-    iconPadding: 'pr-3 pl-10',
-    iconPosition: 'left-3',
+    padding: 'px-4',
+    iconPadding: 'pr-4 pl-11',
+    iconPosition: 'left-4',
     icon: 20,
   },
   lg: {
     input: 'h-12 text-lg',
-    padding: 'px-4',
-    iconPadding: 'pr-4 pl-12',
-    iconPosition: 'left-4',
+    padding: 'px-6',
+    iconPadding: 'pr-6 pl-14',
+    iconPosition: 'left-6',
     icon: 24,
   },
 }
@@ -40,6 +40,7 @@ type InputProps = Omit<ComponentProps<'input'>, 'size'> & {
   icon?: Icon
 }
 
+/** Campo de texto de bordes redondeados, a juego con los botones. */
 export default function Input({
   label,
   size = 'md',
@@ -75,7 +76,7 @@ export default function Input({
           id={inputId}
           aria-invalid={error ? true : undefined}
           aria-describedby={error || hint ? messageId : undefined}
-          className={`w-full rounded-lg border bg-white text-neutral-900 placeholder:text-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500 ${
+          className={`w-full rounded-full border bg-white text-neutral-900 placeholder:text-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500 ${
             error
               ? 'border-red-700 focus-visible:outline-red-700'
               : 'border-neutral-500 focus-visible:outline-teal-700'
