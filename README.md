@@ -1,18 +1,17 @@
 # Faro Ejercicio
 
-Faro Ejercicio es el proyecto del design system de **Faro DS**, una app de salud en la que cada persona tiene su propio portal.
+Faro Ejercicio es una app de salud en la que cada persona tiene su propio portal. Este repositorio es el de su design system, **Faro DS-ds**.
 
-> **Estado:** recién empezado. Este repositorio solo contiene, por ahora, este README.
+> **Estado:** recién empezado. Este repositorio solo contiene, por ahora, documentación.
 
 ## Qué es cada cosa
 
 | Nombre | Qué es |
 | --- | --- |
-| **Faro DS** | La app de salud: el producto que usan las personas. |
-| **Faro DS-ds** | El design system de Faro DS: la base común de diseño con la que se construye la app. |
-| **Faro Ejercicio** | Este proyecto, en el que se crea ese design system. |
+| **Faro Ejercicio** | La app de salud: el producto que usan las personas. |
+| **Faro DS-ds** | El design system de Faro Ejercicio: la base común de diseño con la que se construye la app. |
 
-## La app: Faro DS
+## La app: Faro Ejercicio
 
 Cada persona entra en su portal y puede:
 
@@ -27,7 +26,7 @@ Cada persona entra en su portal y puede:
 ## Para quién es
 
 - **La app** es para cualquier persona que quiera tener su salud reunida en un solo sitio y llevar al día sus revisiones.
-- **El design system** es para quienes diseñan y desarrollan Faro DS.
+- **El design system** es para quienes diseñan y desarrollan Faro Ejercicio.
 
 ## Qué vamos a construir
 
@@ -42,6 +41,13 @@ El design system que necesita la app para cubrir estas áreas:
 - [ ] Objetivos de revisiones
 - [ ] Panel de datos y métricas
 
+## Tecnología
+
+- **Base:** React con TypeScript y Vite.
+- **Estilos:** Tailwind.
+- **Iconos:** Tabler Icons.
+- **Componentes:** creados desde cero, sin ninguna librería de componentes.
+
 ## Estado actual
 
-El proyecto está en su punto de partida: todavía no hay diseño, componentes ni código en el repositorio, y la tecnología está por decidir. Este README se irá actualizando a medida que avance.
+El proyecto está en su punto de partida: la tecnología ya está decidida, pero todavía no hay diseño, componentes ni código en el repositorio. Este README se irá actualizando a medida que avance.
