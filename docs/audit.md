@@ -201,3 +201,90 @@ La serie 16, 20 y 24 está copiada en Button y en Input. Lo mismo pasa con las a
 - **Button no envía formularios por defecto.** Usa `type="button"`; para enviar hay que escribir `type="submit"`.
 - **`className` añade clases, pero no siempre gana a las del componente.** En un Button `md`, que lleva `px-4`, `px-8` funciona y `px-2` no, porque manda el orden de Tailwind y no el de escritura.
 - **En Input, `aria-describedby` se suma a la ayuda o al error.** En la versión auditada los sustituía y los lectores de pantalla dejaban de leerlos; se corrigió después.
+
+## 5. Prueba sin reglas
+
+Revisión de la primera pantalla, `src/screens/antes.tsx` (versión `ae96be8`), hecha con los componentes del proyecto pero sin normas escritas sobre cómo usarlos. La pantalla no se ha corregido: aquí solo consta lo que ha salido mal.
+
+| Qué se buscaba | Resultado |
+| --- | --- |
+| Valores escritos a mano | 4 líneas con colores, 1 medida a medida y 9 líneas con espaciados sueltos. Ningún hex ni `px` |
+| Componentes copiados en vez de usados | Ninguno entero. Sí 2 estilos copiados y 2 piezas montadas a mano porque no hay componente |
+| Nombres distintos de los de los componentes | Ninguna prop ni variante inventada. Sí 3 nombres propios que no siguen los de los componentes |
+
+### Valores escritos a mano
+
+**Colores.** Son de Tailwind y repiten los que ya están escritos dentro de los componentes, así que cambiar un color obliga a tocar también la pantalla.
+
+| Archivo y línea | Valor | Dónde se usa |
+| --- | --- | --- |
+| `src/screens/antes.tsx:82` | `text-neutral-900` | Texto de toda la pantalla |
+| `src/screens/antes.tsx:106` | `outline-teal-700` | Foco del historial |
+| `src/screens/antes.tsx:141` | `text-neutral-600` | Nombre de quien escribe |
+| `src/screens/antes.tsx:172` | `text-neutral-600` | Aviso bajo el campo |
+
+**Medida a medida.** Es la única de la pantalla que se sale de la escala de Tailwind.
+
+| Archivo y línea | Valor | Dónde se usa |
+| --- | --- | --- |
+| `src/screens/antes.tsx:147` | `max-w-[85%]` | Ancho máximo de cada mensaje |
+
+**Espaciados.** Están en la escala de Tailwind, pero elegidos a ojo: ninguna norma dice cuál toca en cada caso.
+
+| Archivo y línea | Valores | Dónde se usan |
+| --- | --- | --- |
+| `src/screens/antes.tsx:83` | `gap-3`, `px-4`, `py-4` | Cabecera |
+| `src/screens/antes.tsx:84` | `gap-3` | Título y etiqueta |
+| `src/screens/antes.tsx:106` | `px-4`, `py-2` | Historial |
+| `src/screens/antes.tsx:120` | `mt-4`, `gap-2` | Frases para empezar |
+| `src/screens/antes.tsx:135` | `space-y-4` | Entre mensajes |
+| `src/screens/antes.tsx:141` | `mb-1` | Bajo el nombre de quien escribe |
+| `src/screens/antes.tsx:157` | `px-4`, `py-4` | Zona de escribir |
+| `src/screens/antes.tsx:158` | `gap-2` | Entre el campo y el botón |
+| `src/screens/antes.tsx:172` | `mt-3` | Sobre el aviso |
+
+**Textos y ancho.** Tampoco hay norma para ellos.
+
+| Archivo y línea | Valores | Dónde se usan |
+| --- | --- | --- |
+| `src/screens/antes.tsx:82` | `max-w-2xl` | Ancho de la pantalla |
+| `src/screens/antes.tsx:85` | `text-2xl`, `font-semibold` | Título de la pantalla |
+| `src/screens/antes.tsx:141` | `text-sm` | Nombre de quien escribe |
+| `src/screens/antes.tsx:172` | `text-sm` | Aviso bajo el campo |
+
+### Componentes copiados en vez de usados
+
+Badge, Button, Card e Input se importan (`src/screens/antes.tsx:8`) y se usan de verdad: no hay ningún botón, campo, tarjeta ni etiqueta rehecho a mano. Lo que ha salido mal es más pequeño.
+
+**Estilos copiados de un componente**
+
+| Archivo y línea | Qué se ha copiado | De dónde |
+| --- | --- | --- |
+| `src/screens/antes.tsx:106` | El borde de foco, con otra separación | `src/components/Button.tsx:42` e `src/components/Input.tsx:84` |
+| `src/screens/antes.tsx:172` | El aspecto del texto de ayuda, en vez de usar la prop `hint` | `src/components/Input.tsx:106` |
+
+El segundo tiene una consecuencia: al no ser un `hint`, los lectores de pantalla no leen el aviso al entrar en el campo. Se hizo así porque, con `hint`, el botón de enviar deja de quedar a la altura del campo.
+
+**Piezas montadas a mano porque no hay componente**
+
+| Archivo y línea | Pieza | Problema |
+| --- | --- | --- |
+| `src/screens/antes.tsx:137-151` | Mensaje de la conversación | Usa la `variant` de Card para decir quién habla: `filled` es la persona y `outline`, el asistente. Card no la pensó para eso, y otra pantalla podría hacerlo al revés |
+| `src/screens/antes.tsx:109-133` | Estado vacío | Otra pantalla lo volvería a montar a su manera |
+
+### Nombres distintos de los de los componentes
+
+Todas las props y variantes que se pasan a Badge, Button, Card e Input existen. Los que no siguen a los componentes son nombres propios de la pantalla:
+
+| Archivo y línea | Nombre | Qué no encaja |
+| --- | --- | --- |
+| `src/screens/antes.tsx:10` | `'asistente'` y `'persona'` | Están en español, y los valores de los componentes van en inglés (`primary`, `outline`…) |
+| `src/screens/antes.tsx:10` | `from` | Elige el aspecto del mensaje, algo que en los componentes hace `variant` |
+| `src/screens/antes.tsx:46` | `Antes` | Es el nombre que sale en el menú, pero la pantalla se titula «Asistente» (línea 85) |
+
+### Qué normas lo habrían evitado
+
+- Nombres propios para los colores, en lugar de los de Tailwind.
+- Qué espaciado y qué tamaño de texto toca en cada parte de una pantalla.
+- Un componente para los mensajes y otro para los estados vacíos.
+- En qué idioma se escriben los nombres del código.
