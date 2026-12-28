@@ -48,6 +48,7 @@ export default function Input({
   error,
   icon: IconComponent,
   id,
+  'aria-describedby': describedBy,
   className = '',
   ...props
 }: InputProps) {
@@ -55,6 +56,10 @@ export default function Input({
   const inputId = id ?? generatedId
   const messageId = `${inputId}-message`
   const styles = sizes[size]
+  // Une la descripción que venga de fuera con la ayuda o el error, para que se lean las dos.
+  const descriptionIds =
+    [describedBy, (error || hint) && messageId].filter(Boolean).join(' ') ||
+    undefined
 
   return (
     <div className={className}>
@@ -75,7 +80,7 @@ export default function Input({
         <input
           id={inputId}
           aria-invalid={error ? true : undefined}
-          aria-describedby={error || hint ? messageId : undefined}
+          aria-describedby={descriptionIds}
           className={`w-full rounded-full border bg-white text-neutral-900 placeholder:text-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500 ${
             error
               ? 'border-red-700 focus-visible:outline-red-700'
