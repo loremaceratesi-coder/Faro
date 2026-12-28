@@ -282,6 +282,18 @@ Todas las props y variantes que se pasan a Badge, Button, Card e Input existen. 
 | `src/screens/antes.tsx:10` | `from` | Elige el aspecto del mensaje, algo que en los componentes hace `variant` |
 | `src/screens/antes.tsx:46` | `Antes` | Es el nombre que sale en el menú, pero la pantalla se titula «Asistente» (línea 85) |
 
+### Qué nos dice esta prueba
+
+- **Los componentes cumplen.** Donde había un componente, se usó, y no hubo que inventar ninguna prop ni variante. La base es buena.
+- **Los fallos están en los huecos.** Casi todo lo que ha salido mal está fuera de los componentes: los espacios entre ellos, los textos sueltos y las piezas que todavía no existen. Ahí no había nada que seguir y se decidió a ojo.
+- **Lo que no tiene nombre se copia.** Sin un nombre para el color principal o el de los textos, la pantalla repitió `teal-700` y los grises. Con cada pantalla nueva habrá más sitios que tocar para cambiar un color.
+- **Que se vea bien no basta.** A simple vista la pantalla no parece tener fallos. Aun así, el aviso de que el asistente no sustituye a un profesional no se lee al entrar en el campo con un lector de pantalla, y en una app de salud eso importa.
+- **Con más pantallas irá a más.** Otra persona u otro agente habría elegido otros espacios, otra forma de distinguir quién habla y otro estado vacío, y las pantallas dejarían de parecerse.
+
+**Por dónde empezar:** por los nombres de los colores, que afectan a los cuatro componentes y a todas las pantallas. Después, las normas de espaciado y de texto, y por último los componentes que faltan.
+
+**Hasta dónde llega:** es una sola pantalla, y la hizo un agente que ya había leído los componentes y esta auditoría. Alguien que empezara de cero probablemente habría cometido más fallos. Para saber si las normas funcionan, habría que repetir la misma pantalla con ellas y comparar.
+
 ### Qué normas lo habrían evitado
 
 - Nombres propios para los colores, en lugar de los de Tailwind.
