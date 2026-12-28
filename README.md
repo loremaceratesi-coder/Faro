@@ -2,7 +2,7 @@
 
 Faro Ejercicio es una app de salud en la que cada persona tiene su propio portal. Este repositorio es el de su design system, **Faro DS-ds**.
 
-> **Estado:** recién empezado. La base técnica ya funciona, pero el design system todavía está por definir.
+> **Estado:** recién empezado. Ya hay cuatro componentes, pero los colores y demás valores propios todavía están por definir.
 
 ## Qué es cada cosa
 
@@ -47,6 +47,7 @@ El design system que necesita la app para cubrir estas áreas:
 - **Estilos:** Tailwind.
 - **Iconos:** Tabler Icons.
 - **Componentes:** creados desde cero, sin ninguna librería de componentes.
+- **Catálogo de componentes:** Storybook.
 
 ## Cómo verlo en tu ordenador
 
@@ -62,7 +63,17 @@ Y arranca la app:
 npm run dev
 ```
 
-Después abre http://localhost:3000. Si ese puerto está ocupado, la app no arranca y muestra un aviso.
+Después abre http://localhost:3000/Faro/.
+
+Para ver los componentes, arranca Storybook:
+
+```bash
+npm run storybook
+```
+
+Y abre http://localhost:6006.
+
+Deja la terminal abierta mientras los uses. Si el puerto de alguno está ocupado, no arranca y muestra un aviso.
 
 ## Estado actual
 
@@ -71,10 +82,11 @@ Después abre http://localhost:3000. Si ese puerto está ocupado, la app no arra
 - El proyecto arranca con React, TypeScript y Vite.
 - Tailwind y Tabler Icons están instalados.
 - Hay una página que enseña los valores que Tailwind trae por defecto. No son los de nuestro design system.
+- Están creados los primeros componentes, con su historia en Storybook. Su estado está en [docs/componentes.md](docs/componentes.md).
 
 **Todavía falta**
 
 - Decidir los colores, tamaños y demás valores propios de Faro DS-ds.
-- Crear los componentes.
+- Aplicar esos valores a los componentes y crear los que faltan.
 
 Este README se irá actualizando a medida que el proyecto avance.
