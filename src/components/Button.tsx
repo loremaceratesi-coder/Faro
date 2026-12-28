@@ -2,11 +2,13 @@ import type { ComponentProps } from 'react'
 import type { Icon } from '@tabler/icons-react'
 
 const variants = {
-  primary: 'border-transparent bg-teal-700 text-white enabled:hover:bg-teal-800',
+  primary:
+    'border-transparent bg-linear-to-b from-teal-700 to-teal-800 bg-origin-border text-white enabled:hover:from-teal-800 enabled:hover:to-teal-900',
   secondary:
     'border-neutral-400 bg-white text-neutral-900 enabled:hover:bg-neutral-100',
   ghost: 'border-transparent text-teal-800 enabled:hover:bg-teal-50',
-  danger: 'border-transparent bg-red-700 text-white enabled:hover:bg-red-800',
+  danger:
+    'border-transparent bg-linear-to-b from-red-700 to-red-800 bg-origin-border text-white enabled:hover:from-red-800 enabled:hover:to-red-900',
 }
 
 const sizes = {
@@ -16,7 +18,7 @@ const sizes = {
 }
 
 type ButtonProps = ComponentProps<'button'> & {
-  /** Importancia del botón. */
+  /** Importancia del botón. `primary` y `danger` tienen un leve degradado de fondo. */
   variant?: keyof typeof variants
   /** Tamaño. */
   size?: keyof typeof sizes
@@ -24,6 +26,7 @@ type ButtonProps = ComponentProps<'button'> & {
   icon?: Icon
 }
 
+/** Botón de bordes redondeados para las acciones de la app. */
 export default function Button({
   variant = 'primary',
   size = 'md',
@@ -36,7 +39,7 @@ export default function Button({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center rounded-lg border font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 enabled:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${sizes[size].button} ${className}`}
+      className={`inline-flex items-center justify-center rounded-full border font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 enabled:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${sizes[size].button} ${className}`}
       {...props}
     >
       {IconComponent && (
