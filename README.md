@@ -2,7 +2,7 @@
 
 Faro Ejercicio es una app de salud en la que cada persona tiene su propio portal. Este repositorio es el de su design system, **Faro DS-ds**.
 
-> **Estado:** recién empezado. Este repositorio solo contiene, por ahora, documentación.
+> **Estado:** recién empezado. La base técnica ya funciona, pero el design system todavía está por definir.
 
 ## Qué es cada cosa
 
@@ -48,6 +48,33 @@ El design system que necesita la app para cubrir estas áreas:
 - **Iconos:** Tabler Icons.
 - **Componentes:** creados desde cero, sin ninguna librería de componentes.
 
+## Cómo verlo en tu ordenador
+
+Necesitas tener instalado [Node.js](https://nodejs.org) 24 o posterior. Dentro de la carpeta del proyecto, instala lo necesario:
+
+```bash
+npm ci
+```
+
+Y arranca la app:
+
+```bash
+npm run dev
+```
+
+Después abre http://localhost:3000. Si ese puerto está ocupado, la app no arranca y muestra un aviso.
+
 ## Estado actual
 
-El proyecto está en su punto de partida: la tecnología ya está decidida, pero todavía no hay diseño, componentes ni código en el repositorio. Este README se irá actualizando a medida que avance.
+**Ya está hecho**
+
+- El proyecto arranca con React, TypeScript y Vite.
+- Tailwind y Tabler Icons están instalados.
+- Hay una página que enseña los valores que Tailwind trae por defecto. No son los de nuestro design system.
+
+**Todavía falta**
+
+- Decidir los colores, tamaños y demás valores propios de Faro DS-ds.
+- Crear los componentes.
+
+Este README se irá actualizando a medida que el proyecto avance.
