@@ -5,43 +5,70 @@ import { Input } from '../components/index.ts'
 const meta = {
   title: 'Componentes/Input',
   component: Input,
-  args: { label: 'Medicamento' },
+  args: {
+    label: 'Medicamento',
+    placeholder: 'Ibuprofeno',
+    size: 'md',
+    disabled: false,
+  },
+  argTypes: {
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    hint: { control: 'text' },
+    error: { control: 'text' },
+    placeholder: {
+      control: 'text',
+      description: 'Ejemplo que se ve mientras el campo está vacío.',
+    },
+    disabled: { control: 'boolean', description: 'Desactiva el campo.' },
+    icon: { control: false },
+  },
+  decorators: [
+    (Story) => (
+      <div className="max-w-sm">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Input>
 
 export default meta
 
-export const VariantesYEstados: StoryObj<typeof meta> = {
-  name: 'Input',
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {}
+
+export const Tamaños: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
-    <div className="max-w-sm space-y-8">
-      <section>
-        <h2 className="mb-3 font-semibold">Tamaños</h2>
-        <div className="space-y-4">
-          <Input size="sm" label="sm" placeholder="Medicamento" />
-          <Input size="md" label="md" placeholder="Medicamento" />
-          <Input size="lg" label="lg" placeholder="Medicamento" />
-        </div>
-      </section>
-      <section>
-        <h2 className="mb-3 font-semibold">Con icono</h2>
-        <Input label="Buscar" icon={IconSearch} placeholder="Medicamento" />
-      </section>
-      <section>
-        <h2 className="mb-3 font-semibold">Con ayuda</h2>
-        <Input label="Medicamento" hint="Como aparece en la receta" />
-      </section>
-      <section>
-        <h2 className="mb-3 font-semibold">Con error</h2>
-        <Input
-          label="Correo"
-          defaultValue="ana@"
-          error="Escribe un correo completo"
-        />
-      </section>
-      <section>
-        <h2 className="mb-3 font-semibold">Desactivado</h2>
-        <Input label="Medicamento" defaultValue="Ibuprofeno" disabled />
-      </section>
+    <div className="space-y-4">
+      <Input size="sm" label="sm" placeholder="Ibuprofeno" />
+      <Input size="md" label="md" placeholder="Ibuprofeno" />
+      <Input size="lg" label="lg" placeholder="Ibuprofeno" />
+    </div>
+  ),
+}
+
+export const ConIcono: Story = {
+  name: 'Con icono',
+  args: { label: 'Buscar', icon: IconSearch },
+}
+
+export const ConAyuda: Story = {
+  name: 'Con ayuda',
+  args: { hint: 'Como aparece en la receta' },
+}
+
+export const Estados: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="space-y-6">
+      <Input label="Activado" defaultValue="Ibuprofeno" />
+      <Input
+        label="Con error"
+        defaultValue="ana@"
+        error="Escribe un correo completo"
+      />
+      <Input label="Desactivado" defaultValue="Ibuprofeno" disabled />
     </div>
   ),
 }

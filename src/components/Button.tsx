@@ -16,7 +16,9 @@ const sizes = {
 }
 
 type ButtonProps = ComponentProps<'button'> & {
+  /** Importancia del botón. */
   variant?: keyof typeof variants
+  /** Tamaño. */
   size?: keyof typeof sizes
   /** Icono de Tabler que se muestra antes del texto. */
   icon?: Icon

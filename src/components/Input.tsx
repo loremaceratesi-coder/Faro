@@ -30,6 +30,7 @@ const sizes = {
 type InputProps = Omit<ComponentProps<'input'>, 'size'> & {
   /** Nombre del campo. Es obligatorio para que siempre se sepa qué hay que escribir. */
   label: string
+  /** Tamaño del campo. */
   size?: keyof typeof sizes
   /** Texto de ayuda bajo el campo. */
   hint?: string
