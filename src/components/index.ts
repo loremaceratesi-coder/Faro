@@ -1,6 +1,8 @@
-// Lista de todos los componentes de Faro DS-ds, uno por línea.
-// Al crear un componente nuevo, hay que añadirlo aquí.
-export { default as Badge } from './Badge.tsx'
-export { default as Button } from './Button.tsx'
-export { default as Card } from './Card.tsx'
-export { default as Input } from './Input.tsx'
+// Índice de los componentes de Faro DS-ds.
+// Hay 4 componentes, uno por línea, con el archivo donde está cada uno.
+// Al crear o borrar un componente, actualiza la lista y el número.
+
+export { default as Badge } from './Badge.tsx' // Etiqueta de estado
+export { default as Button } from './Button.tsx' // Botón
+export { default as Card } from './Card.tsx' // Tarjeta para agrupar información
+export { default as Input } from './Input.tsx' // Campo para escribir
