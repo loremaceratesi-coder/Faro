@@ -75,6 +75,34 @@ Y abre http://localhost:6006.
 
 Deja la terminal abierta mientras los uses. Si el puerto de alguno está ocupado, no arranca y muestra un aviso.
 
+### Todo en un solo comando
+
+Con el proyecto ya descargado en la carpeta `Faro` de tu usuario, estos comandos traen la última versión de `main`, instalan lo necesario y arrancan.
+
+La app:
+
+```bash
+cd ~/Faro && git switch main && git pull && npm ci && npm run dev
+```
+
+Storybook:
+
+```bash
+cd ~/Faro && git switch main && git pull && npm ci && npm run storybook
+```
+
+Para tener los dos a la vez, arranca uno con su comando y, cuando ya funcione, abre el otro en otra terminal con `cd ~/Faro && npm run dev` o `cd ~/Faro && npm run storybook`.
+
+**Atajos en Mac.** Pega esto una sola vez y abre una terminal nueva. Desde entonces basta con escribir `faro` o `faro-storybook`:
+
+```bash
+cat >> ~/.zshrc <<'EOF'
+
+alias faro='cd ~/Faro && git switch main && git pull && npm ci && npm run dev'
+alias faro-storybook='cd ~/Faro && git switch main && git pull && npm ci && npm run storybook'
+EOF
+```
+
 ## Estado actual
 
 **Ya está hecho**
