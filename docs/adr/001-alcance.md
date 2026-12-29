@@ -46,8 +46,8 @@ Un cambio cumple este ADR si pasa las cinco comprobaciones.
 
 1. **Todo valor visual sale de un token.** Colores, espaciados, radios, tamaños de texto y tamaños de icono.
    - *Se comprueba:* en `src/components/` y `src/screens/` no hay colores de la paleta de Tailwind (`teal-700`), hex, `px` ni medidas a medida (`max-w-[85%]`), ni espaciados, radios o tamaños que no sean un token.
-2. **Los componentes son propios y se usan, no se copian.**
-   - *Se comprueba:* `package.json` no incluye ninguna librería de componentes, y en `src/screens/` no se rehace a mano nada que ya exista en `src/components/`, como un `<button>` o un `<input>`.
+2. **Los componentes son propios y se usan, no se copian.** Se escriben con React y se estilan con Tailwind usando tokens. No se instalan ni se usan otras librerías de componentes (MUI, Chakra, etc.). Los iconos son solo de Tabler Icons.
+   - *Se comprueba:* el cambio no añade ninguna librería de componentes (se revisa en `package.json`), todos los iconos que se importan salen de Tabler Icons (`@tabler/icons-react`), y en `src/screens/` no se rehace a mano nada que ya exista en `src/components/`, como un `<button>` o un `<input>`.
 3. **Si falta un componente, se pregunta a Lorena.** Ni una persona ni un agente lo monta a mano en una pantalla por su cuenta.
    - *Se comprueba:* si una PR crea un componente o monta una pieza sin componente, su descripción dice qué decidió Lorena.
 4. **Todo cumple WCAG 2.2 AA**, el nivel habitual de accesibilidad.
