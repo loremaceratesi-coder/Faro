@@ -30,3 +30,4 @@ Faro DS-ds, mi design system para Faro Ejercicio, la app de salud.
 ADR escritos:
 
 - [ADR-001 · Alcance y principios](docs/adr/001-alcance.md)
+- [ADR-002 · Los tokens se definen en tokens.json](docs/adr/002-tokens-en-json.md)

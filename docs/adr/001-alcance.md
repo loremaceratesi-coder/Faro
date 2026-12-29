@@ -2,7 +2,7 @@
 
 ## Estado
 
-Aceptado el 29 de diciembre de 2026.
+Aceptado el 29 de diciembre de 2026. El [ADR-002](002-tokens-en-json.md) cambia dónde se definen los tokens.
 
 Autora: Lorena A.
 
