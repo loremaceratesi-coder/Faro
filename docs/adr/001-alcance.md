@@ -2,7 +2,7 @@
 
 ## Estado
 
-Propuesto el 29 de diciembre de 2026.
+Aceptado el 29 de diciembre de 2026.
 
 Autora: Lorena A.
 
