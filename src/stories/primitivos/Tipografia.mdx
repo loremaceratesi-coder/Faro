@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { Page, Section, TokenTable } from '../TokenPage'
+import { primitive, toCss } from '../tokens'
+
+<Meta title="Fundamentos/Primitivos/Tipografía" />
+
+export const large = { fontSize: toCss(primitive['font-size'].xl.$value) }
+
+<Page
+  title="Tipografía"
+  description="Las fuentes, los tamaños, los pesos y los interlineados con los que se escriben todos los textos."
+>
+  <Section
+    title="Familias"
+    description="Se usa la primera fuente de la lista que esté disponible. Lato se carga en Storybook; la app todavía no la usa."
+  >
+    <TokenTable label="Familias tipográficas" group={primitive['font-family']} path="font-family">
+      {({ css }) => <div style={{ ...large, fontFamily: css }}>Tu próxima cita 0123456789</div>}
+    </TokenTable>
+  </Section>
+  <Section title="Tamaños">
+    <TokenTable label="Tamaños de texto" group={primitive['font-size']} path="font-size" showPixels>
+      {({ css }) => <div style={{ fontSize: css, lineHeight: 1.2 }}>Tu próxima cita</div>}
+    </TokenTable>
+  </Section>
+  <Section title="Pesos">
+    <TokenTable label="Pesos de texto" group={primitive['font-weight']} path="font-weight">
+      {({ css }) => <div style={{ ...large, fontWeight: css }}>Tu próxima cita</div>}
+    </TokenTable>
+  </Section>
+  <Section title="Interlineados" description="La altura de cada línea de texto. En la escala, 100 son 4px.">
+    <TokenTable label="Interlineados" group={primitive['line-height']} path="line-height" showPixels>
+      {({ css }) => (
+        <div style={{ lineHeight: css, background: toCss(primitive.color.slate['100'].$value) }}>
+          Recuerda tomar tu medicación después de comer y apuntar cómo te sientes.
+        </div>
+      )}
+    </TokenTable>
+  </Section>
+</Page>

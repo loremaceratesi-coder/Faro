@@ -1,0 +1,62 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { Page, Section, TokenTable } from '../TokenPage'
+import { primitive, toCss } from '../tokens'
+
+<Meta title="Fundamentos/Primitivos/Espaciado y forma" />
+
+export const { shadow } = primitive
+
+export const brand = toCss(primitive.color.brand['700'].$value)
+
+export const box = {
+  width: toCss(primitive.spacing['1600'].$value),
+  height: toCss(primitive.spacing['1600'].$value),
+  borderRadius: toCss(primitive.radius['100'].$value),
+}
+
+export const ShadowBox = ({ offset, blur, color }) => (
+  <div style={{ padding: toCss(primitive.spacing['200'].$value) }}>
+    <div style={{ ...box, boxShadow: `0 ${offset} ${blur} ${color}` }} />
+  </div>
+)
+
+<Page
+  title="Espaciado y forma"
+  description="Las separaciones, las esquinas, las líneas y las sombras que dan forma a cada pieza."
+>
+  <Section title="Espaciado" description="En la escala, 100 son 4px.">
+    <TokenTable label="Espaciado" group={primitive.spacing} path="spacing">
+      {({ css }) => <div style={{ width: css, height: toCss(primitive.spacing['400'].$value), background: brand }} />}
+    </TokenTable>
+  </Section>
+  <Section title="Radios" description="Lo redondeadas que son las esquinas. Usa la misma escala que el espaciado.">
+    <TokenTable label="Radios" group={primitive.radius} path="radius">
+      {({ css }) => <div style={{ ...box, borderRadius: css, background: toCss(primitive.color.brand['200'].$value) }} />}
+    </TokenTable>
+  </Section>
+  <Section title="Grosores de línea" description="El nombre es el grosor en píxeles.">
+    <TokenTable label="Grosores de línea" group={primitive['border-width']} path="border-width">
+      {({ css }) => <div style={{ borderTop: `${css} solid ${brand}` }} />}
+    </TokenTable>
+  </Section>
+  <Section
+    title="Sombras"
+    description="Una sombra se compone con tres piezas. Cada tabla cambia una sola y deja fijas las otras dos."
+  >
+    <Section level={3} title="Desplazamiento" description="Cuánto baja la sombra. En la escala, 100 es 1px.">
+      <TokenTable label="Desplazamiento de la sombra" group={shadow.offset} path="shadow.offset">
+        {({ css }) => <ShadowBox offset={css} blur={toCss(shadow.blur['400'].$value)} color={toCss(shadow.color['25'].$value)} />}
+      </TokenTable>
+    </Section>
+    <Section level={3} title="Desenfoque" description="Lo difuminada que está. En la escala, 100 es 1px.">
+      <TokenTable label="Desenfoque de la sombra" group={shadow.blur} path="shadow.blur">
+        {({ css }) => <ShadowBox offset={toCss(shadow.offset['400'].$value)} blur={css} color={toCss(shadow.color['25'].$value)} />}
+      </TokenTable>
+    </Section>
+    <Section level={3} title="Color" description="Negro con transparencia. El nombre es el porcentaje.">
+      <TokenTable label="Color de la sombra" group={shadow.color} path="shadow.color">
+        {({ css }) => <ShadowBox offset={toCss(shadow.offset['400'].$value)} blur={toCss(shadow.blur['800'].$value)} color={css} />}
+      </TokenTable>
+    </Section>
+  </Section>
+</Page>
