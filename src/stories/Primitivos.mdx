@@ -1,0 +1,177 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import tokens from '../../tokens/tokens.json'
+
+<Meta title="Fundamentos/Primitivos" />
+
+export const primitive = tokens.primitive
+
+export const format = (value) => {
+  if (Array.isArray(value)) return value.join(', ')
+  if (typeof value !== 'object') return String(value)
+  if ('unit' in value) return `${value.value}${value.unit}`
+  if (value.colorSpace === 'oklch') return `oklch(${value.components.join(' ')})`
+  return `rgb(${value.components.map((part) => part * 255).join(' ')} / ${value.alpha * 100}%)`
+}
+
+export const toCss = (value) =>
+  Array.isArray(value)
+    ? value.map((name) => (name.includes(' ') ? `"${name}"` : name)).join(', ')
+    : format(value)
+
+export const order = ({ $value }) =>
+  typeof $value === 'object' && 'unit' in $value ? $value.value : 0
+
+export const list = (group) =>
+  Object.entries(group)
+    .filter(([name]) => !name.startsWith('$'))
+    .map(([name, token]) => ({
+      name,
+      token,
+      text: token.$value === undefined ? '' : format(token.$value),
+      css: token.$value === undefined ? '' : toCss(token.$value),
+    }))
+    .sort((a, b) => order(a.token) - order(b.token))
+
+export const gray = '#475569'
+
+export const Name = ({ name, text }) => (
+  <div style={{ width: 170, flexShrink: 0, fontSize: 14 }}>
+    <strong>{name}</strong> <span style={{ color: gray }}>{text}</span>
+  </div>
+)
+
+export const Rows = ({ group, children }) => (
+  <Unstyled>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 12, margin: '16px 0 40px' }}>
+      {list(group).map((item) => (
+        <div key={item.name} style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <Name name={item.name} text={item.text} />
+          <div style={{ minWidth: 0, flex: 1, overflowWrap: 'anywhere' }}>{children(item.css)}</div>
+        </div>
+      ))}
+    </div>
+  </Unstyled>
+)
+
+export const Boxes = ({ group, width = 130, children }) => (
+  <Unstyled>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: `repeat(auto-fill, minmax(${width}px, 1fr))`,
+        gap: 20,
+        margin: '16px 0 40px',
+      }}
+    >
+      {list(group).map((item) => (
+        <div key={item.name} style={{ fontSize: 14 }}>
+          {children(item.css)}
+          <div style={{ marginTop: 8 }}>
+            <strong>{item.name}</strong>
+          </div>
+          <div style={{ color: gray, fontSize: 12 }}>{item.text}</div>
+        </div>
+      ))}
+    </div>
+  </Unstyled>
+)
+
+export const bar = { height: 16, background: format(primitive.color.brand['700'].$value) }
+
+export const box = { width: 88, height: 88, background: '#fff', border: '1px solid #cbd5e1' }
+
+# Primitivos
+
+Son los valores base de Faro DS-ds, sin significado: dicen cómo es cada valor, no para qué se usa. Esta página lee `tokens/tokens.json`, que es donde se cambian.
+
+## Color
+
+<>
+  {list(primitive.color).map(({ name, token }) => (
+    <div key={name}>
+      <h3>{name}</h3>
+      {token.$description && <p>{token.$description}</p>}
+      <Boxes group={token}>
+        {(css) => (
+          <div style={{ height: 56, borderRadius: 8, background: css, border: '1px solid rgb(0 0 0 / 10%)' }} />
+        )}
+      </Boxes>
+    </div>
+  ))}
+</>
+
+## Espaciado
+
+<Rows group={primitive.spacing}>{(css) => <div style={{ ...bar, width: css }} />}</Rows>
+
+## Radios
+
+<Boxes group={primitive.radius}>{(css) => <div style={{ ...box, borderRadius: css, background: '#e2e8f0' }} />}</Boxes>
+
+## Grosores de borde
+
+<Boxes group={primitive['border-width']}>
+  {(css) => <div style={{ ...box, border: `${css} solid ${bar.background}` }} />}
+</Boxes>
+
+## Familias tipográficas
+
+El proyecto todavía no carga Lato. Si no está instalada en tu ordenador, verás la siguiente fuente de la lista.
+
+<Rows group={primitive['font-family']}>
+  {(css) => <div style={{ fontFamily: css, fontSize: 24 }}>Tu salud en un solo sitio 0123456789</div>}
+</Rows>
+
+## Tamaños de texto
+
+<Rows group={primitive['font-size']}>{(css) => <div style={{ fontSize: css, lineHeight: 1.2 }}>Tu próxima cita</div>}</Rows>
+
+## Pesos de texto
+
+<Rows group={primitive['font-weight']}>
+  {(css) => <div style={{ fontWeight: css, fontSize: 24, fontFamily: toCss(primitive['font-family'].sans.$value) }}>Tu próxima cita</div>}
+</Rows>
+
+## Interlineados
+
+<Rows group={primitive['line-height']}>
+  {(css) => (
+    <div style={{ lineHeight: css, fontSize: 14, maxWidth: 320, background: '#f1f5f9' }}>
+      Recuerda tomar tu medicación después de comer y apuntar cómo te sientes.
+    </div>
+  )}
+</Rows>
+
+## Piezas de sombra
+
+En `offset` y `blur`, 100 es 1px. Cada muestra cambia una sola pieza y deja fijas las demás.
+
+### offset
+
+<Boxes group={primitive.shadow.offset}>
+  {(css) => <div style={{ ...box, boxShadow: `0 ${css} ${format(primitive.shadow.blur['400'].$value)} ${format(primitive.shadow.color['25'].$value)}` }} />}
+</Boxes>
+
+### blur
+
+<Boxes group={primitive.shadow.blur}>
+  {(css) => <div style={{ ...box, boxShadow: `0 ${format(primitive.shadow.offset['400'].$value)} ${css} ${format(primitive.shadow.color['25'].$value)}` }} />}
+</Boxes>
+
+### color
+
+<Boxes group={primitive.shadow.color}>
+  {(css) => <div style={{ ...box, boxShadow: `0 ${format(primitive.shadow.offset['400'].$value)} ${format(primitive.shadow.blur['800'].$value)} ${css}` }} />}
+</Boxes>
+
+## Breakpoints
+
+Son los anchos de ventana a partir de los que cambia el diseño. Las barras están a escala entre ellas.
+
+<Rows group={primitive.breakpoint}>
+  {(css) => (
+    <div style={{ maxWidth: 500 }}>
+      <div style={{ ...bar, width: `${(parseFloat(css) / list(primitive.breakpoint).at(-1).token.$value.value) * 100}%` }} />
+    </div>
+  )}
+</Rows>
