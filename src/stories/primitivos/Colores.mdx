@@ -5,7 +5,7 @@ import { primitive, toCss } from '../tokens'
 <Meta title="Fundamentos/Primitivos/Colores" />
 
 export const otherColors = Object.keys(primitive.color).filter(
-  (name) => !name.startsWith('$') && name !== 'brand' && name !== 'slate',
+  (name) => !name.startsWith('$') && !['white', 'brand', 'slate'].includes(name),
 )
 
 export const swatch = {
@@ -22,14 +22,19 @@ export const ColorTable = ({ name }) => (
 
 <Page
   title="Colores"
-  description="Las escalas de color de Faro DS-ds, de la más clara (50) a la más oscura (950). Dicen cómo es cada color, no para qué se usa."
+  description="Las escalas de color de Faro DS-ds, de la más clara (50) a la más oscura (950), y el blanco. Dicen cómo es cada color, no para qué se usa."
 >
   <Section title="Marca">
     <Section level={3} title="brand" description={primitive.color.brand.$description}>
       <ColorTable name="brand" />
     </Section>
   </Section>
-  <Section title="Grises">
+  <Section title="Blanco y grises">
+    <Section level={3} title="white">
+      <TokenTable label="Color white" group={{ white: primitive.color.white }} path="color">
+        {({ css }) => <div style={{ ...swatch, background: css }} />}
+      </TokenTable>
+    </Section>
     <Section level={3} title="slate">
       <ColorTable name="slate" />
     </Section>

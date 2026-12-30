@@ -36,7 +36,7 @@ Los colores de `semantic` y `component` siguen esta fórmula:
 | --- | --- | --- | --- |
 | `category` | ¿Qué tipo de valor es? | `color` | Sí |
 | `element` | ¿Qué se pinta? | `background`, `text`, `border`, `icon` | Sí |
-| `role` | ¿Con qué intención? | `action`, `neutral`, `danger`, `success` | Sí |
+| `role` | ¿Con qué intención? | `action`, `neutral`, `brand`, `inverse`, `danger`, `success`, `warning`, `info` | Sí |
 | `modifier` | ¿Con cuánta fuerza? | `subtle`, `strong` | Solo si hace falta |
 | `state` | ¿En qué momento? | `default`, `hover`, `focus`, `disabled` | Sí. En reposo es `default` |
 
@@ -53,6 +53,7 @@ Delante de la fórmula va el nivel. En `component` va también el nombre del com
 - **El `state` se escribe siempre.** En DTCG un token no puede tener otros dentro: si existiera `action` como token, no se podría crear después `action.hover`.
 - **Los nombres van en inglés y en minúsculas.** Si una parte tiene dos palabras, se unen con un guion, como `border-width`.
 - **El nombre dice para qué sirve, no cómo se ve.** `danger` vale; `red`, no.
+- **Dos `role` menos evidentes:** `inverse` es lo que va sobre un fondo de color intenso, y `brand`, lo decorativo con el color de la marca, que no es una acción.
 - **Antes de inventar una palabra**, se mira si ya hay una en la tabla o en `tokens.json` que signifique lo mismo.
 
 Los colores de `primitive` no usan la fórmula, porque todavía no tienen un uso: se nombran con su escala y su tono, como `color.brand.700`. La fórmula tampoco se aplica a los demás tipos de token, como espaciados o textos.
@@ -71,7 +72,7 @@ DTCG es un formato estándar para guardar tokens que entienden distintas herrami
 
 ### Ejemplo completo
 
-El fondo del botón principal, de abajo arriba. Los nombres de `semantic` y `component` son un ejemplo: todavía no están en `tokens.json`.
+El fondo del botón principal, de abajo arriba. El nombre de `component` es un ejemplo: ese nivel todavía no está en `tokens.json`.
 
 ```json
 {
@@ -136,5 +137,6 @@ El fondo del botón principal, de abajo arriba. Los nombres de `semantic` y `com
 
 ## Lo que hoy no cumple
 
-- `tokens.json` solo tiene el nivel `primitive`. Faltan `semantic` y `component`.
-- Los tokens de `primitive` no tienen `$description`: solo la tienen algunos grupos.
+- `semantic` solo tiene los colores. Falta el nivel `component`.
+- Los componentes todavía no usan los tokens.
+- Casi ningún token de `primitive` tiene `$description`: solo la tienen `white` y algunos grupos.
