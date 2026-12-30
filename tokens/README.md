@@ -1,0 +1,140 @@
+# Cómo se construye un token
+
+Este es el manual de los tokens de Faro DS-ds. Un token es un valor visual con nombre propio, como un color o un espaciado. Todos se definen en [`tokens.json`](tokens.json), y cualquier token nuevo sigue esta estructura.
+
+Las decisiones que hay detrás están en el [ADR-001](../docs/adr/001-alcance.md) y el [ADR-002](../docs/adr/002-tokens-en-json.md).
+
+## Los tres niveles
+
+| Nivel | Qué dice | A qué apunta | Ejemplo |
+| --- | --- | --- | --- |
+| `primitive` | Cómo es el valor | A nada: lleva el valor escrito | `primitive.color.brand.700` |
+| `semantic` | Para qué se usa | A un `primitive` | `semantic.color.background.action.default` |
+| `component` | En qué parte de un componente se usa | A un `semantic` | `component.button.color.background.primary.default` |
+
+Cada nivel solo apunta al de abajo, y siempre con un alias:
+
+```text
+component  →  semantic  →  primitive  →  valor
+```
+
+- Solo `primitive` lleva valores escritos, como `4px` o un color.
+- `semantic` no apunta a otro `semantic`, ni `component` a otro `component`.
+- `component` nunca se salta un nivel para apuntar a `primitive`. Si no hay un `semantic` que sirva, se crea primero.
+
+Así, para cambiar el color de todas las acciones se toca un solo token `semantic`, y los componentes cambian con él.
+
+## Cómo se nombran los colores
+
+Los colores de `semantic` y `component` siguen esta fórmula:
+
+```text
+[category].[element].[role].[modifier].[state]
+```
+
+| Parte | Qué responde | Ejemplos | ¿Se escribe siempre? |
+| --- | --- | --- | --- |
+| `category` | ¿Qué tipo de valor es? | `color` | Sí |
+| `element` | ¿Qué se pinta? | `background`, `text`, `border`, `icon` | Sí |
+| `role` | ¿Con qué intención? | `action`, `neutral`, `danger`, `success` | Sí |
+| `modifier` | ¿Con cuánta fuerza? | `subtle`, `strong` | Solo si hace falta |
+| `state` | ¿En qué momento? | `default`, `hover`, `focus`, `disabled` | Sí. En reposo es `default` |
+
+Delante de la fórmula va el nivel. En `component` va también el nombre del componente, y el `role` es su variante:
+
+| Token | Se lee |
+| --- | --- |
+| `semantic.color.background.action.default` | Fondo de una acción, en reposo |
+| `semantic.color.background.action.hover` | Fondo de una acción, al pasar el cursor |
+| `semantic.color.background.danger.subtle.default` | Fondo suave de peligro, en reposo |
+| `component.button.color.background.primary.hover` | Fondo del botón `primary`, al pasar el cursor |
+
+- **El orden no cambia**, aunque falte el `modifier`.
+- **El `state` se escribe siempre.** En DTCG un token no puede tener otros dentro: si existiera `action` como token, no se podría crear después `action.hover`.
+- **Los nombres van en inglés y en minúsculas.** Si una parte tiene dos palabras, se unen con un guion, como `border-width`.
+- **El nombre dice para qué sirve, no cómo se ve.** `danger` vale; `red`, no.
+- **Antes de inventar una palabra**, se mira si ya hay una en la tabla o en `tokens.json` que signifique lo mismo.
+
+Los colores de `primitive` no usan la fórmula, porque todavía no tienen un uso: se nombran con su escala y su tono, como `color.brand.700`. La fórmula tampoco se aplica a los demás tipos de token, como espaciados o textos.
+
+## El formato DTCG
+
+DTCG es un formato estándar para guardar tokens que entienden distintas herramientas de diseño.
+
+| Campo | Dónde va | Qué lleva |
+| --- | --- | --- |
+| `$value` | En cada token | El valor en `primitive`, o un alias en los otros dos niveles |
+| `$description` | En cada token | Para qué sirve, en español y en una frase |
+| `$type` | En el grupo, no en cada token | El tipo de todos los tokens que contiene, como `color` o `dimension` |
+
+**Los alias** se escriben entre llaves, con la ruta completa del token y empezando por el nivel: `{primitive.color.brand.700}`. La ruta termina siempre en un token, no en un grupo, y ese token es del mismo tipo.
+
+### Ejemplo completo
+
+El fondo del botón principal, de abajo arriba. Los nombres de `semantic` y `component` son un ejemplo: todavía no están en `tokens.json`.
+
+```json
+{
+  "primitive": {
+    "color": {
+      "$type": "color",
+      "brand": {
+        "700": {
+          "$value": { "colorSpace": "oklch", "components": [0.5285, 0.0911, 186.88] },
+          "$description": "Tono principal de la marca."
+        }
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "background": {
+        "action": {
+          "default": {
+            "$value": "{primitive.color.brand.700}",
+            "$description": "Fondo de la acción principal, en reposo."
+          }
+        }
+      }
+    }
+  },
+  "component": {
+    "button": {
+      "color": {
+        "$type": "color",
+        "background": {
+          "primary": {
+            "default": {
+              "$value": "{semantic.color.background.action.default}",
+              "$description": "Fondo del botón primary, en reposo."
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### Errores frecuentes
+
+| Mal | Bien | Por qué |
+| --- | --- | --- |
+| `"$value": "#067c74"` en `semantic` | `"$value": "{primitive.color.brand.700}"` | Solo `primitive` lleva valores escritos |
+| `"$value": "{primitive.color.brand.700}"` en `component` | `"$value": "{semantic.color.background.action.default}"` | Se salta un nivel |
+| `"$value": "{color.brand.700}"` | `"$value": "{primitive.color.brand.700}"` | Falta el nivel en la ruta |
+| `semantic.color.background.teal.default` | `semantic.color.background.action.default` | El nombre dice cómo se ve, no para qué sirve |
+
+## Antes de añadir un token
+
+1. No existe ya otro que sirva para lo mismo.
+2. Está en el nivel que le toca y solo apunta al de abajo.
+3. Si es un color de `semantic` o `component`, su nombre sigue la fórmula.
+4. Tiene `$value` y `$description`, y su grupo tiene `$type`.
+5. Su alias lleva a un token que existe.
+
+## Lo que hoy no cumple
+
+- `tokens.json` solo tiene el nivel `primitive`. Faltan `semantic` y `component`.
+- Los tokens de `primitive` no tienen `$description`: solo la tienen algunos grupos.
