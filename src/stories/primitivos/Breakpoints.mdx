@@ -1,0 +1,23 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { Page, Section, TokenTable } from '../TokenPage'
+import { listTokens, primitive, toCss } from '../tokens'
+
+<Meta title="Fundamentos/Primitivos/Breakpoints" />
+
+export const widest = parseFloat(listTokens(primitive.breakpoint).at(-1).css)
+
+<Page title="Breakpoints" description="Los anchos de ventana a partir de los que cambia el diseño.">
+  <Section title="Anchos" description="Las barras están a escala entre ellas, no a tamaño real.">
+    <TokenTable label="Breakpoints" group={primitive.breakpoint} path="breakpoint">
+      {({ css }) => (
+        <div
+          style={{
+            width: `${(parseFloat(css) / widest) * 100}%`,
+            height: toCss(primitive.spacing['400'].$value),
+            background: toCss(primitive.color.brand['700'].$value),
+          }}
+        />
+      )}
+    </TokenTable>
+  </Section>
+</Page>
