@@ -40,7 +40,7 @@ Los colores de `semantic` y `component` siguen esta fórmula:
 | `modifier` | ¿Con cuánta fuerza? | `subtle`, `strong` | Solo si hace falta |
 | `state` | ¿En qué momento? | `default`, `hover`, `focus`, `disabled` | Sí. En reposo es `default` |
 
-Delante de la fórmula va el nivel. En `component` va también el nombre del componente, y el `role` es su variante, como `primary`, en vez de un valor de la tabla:
+Delante de la fórmula va el nivel. En `component` va también el nombre del componente, y la variante ocupa el lugar del `role`, como se explica en [Nivel component](#nivel-component):
 
 | Token | Se lee |
 | --- | --- |
@@ -59,6 +59,20 @@ Delante de la fórmula va el nivel. En `component` va también el nombre del com
   - `strong` es para el texto que va sobre un fondo suave de color y para el borde que delimita un control.
 
 Los colores de `primitive` no usan la fórmula, porque todavía no tienen un uso: se nombran con su escala y su tono, como `color.brand.700`. La excepción es `color.white`, que no tiene escala ni tono. La fórmula tampoco se aplica a los demás tipos de token, como espaciados o textos.
+
+### Nivel component
+
+Se escribe el nombre del componente delante y después la misma fórmula. En el lugar del `role` va la variante del componente, con el nombre que tenga en su prop `variant`:
+
+```text
+component.[componente].[category].[element].[variante].[modifier].[state]
+```
+
+Por ejemplo: `component.button.color.background.primary.hover` = `{semantic.color.background.action.hover}`.
+
+Si el componente no tiene variantes, como Input, se usa un `role` de la tabla.
+
+El nombre del componente va en minúsculas y, si tiene varias palabras, separado por guiones (`date-picker`).
 
 ### Si falta un valor
 
@@ -135,11 +149,16 @@ El fondo del botón principal, de abajo arriba. El nombre de `component` es un e
 
 ## Antes de añadir un token
 
-1. No existe ya otro que sirva para lo mismo.
-2. Está en el nivel que le toca y solo apunta al de abajo.
-3. Si es un color de `semantic` o `component`, su nombre sigue la fórmula.
-4. Tiene `$value` y `$description`, y su grupo tiene `$type`.
-5. Su alias lleva a un token que existe.
+Antes de abrir la PR, comprueba que:
+
+- [ ] No existe ya otro que sirva para lo mismo.
+- [ ] Está en el nivel que le toca: `primitive`, `semantic` o `component`.
+- [ ] Si es `primitive`, lleva el valor escrito. Si es `semantic` o `component`, es un alias al nivel de justo debajo.
+- [ ] Si es un color de `semantic` o `component`, su nombre sigue la fórmula. Cada parte usa un valor de la tabla, o la PR añade el valor nuevo a este manual. En `component`, la variante va en el lugar del `role`.
+- [ ] Tiene `$value` y `$description`, y la descripción explica para qué sirve.
+- [ ] Su grupo tiene `$type` y, si es un alias, coincide con el del token al que apunta.
+- [ ] El alias está escrito como `{ruta.del.token}`, con la ruta completa desde el nivel, y lleva a un token que existe.
+- [ ] Si es un color, cumple el contraste de WCAG 2.2 AA con los colores con los que se combina: 4,5:1 para texto, y 3:1 para texto grande, bordes de controles, iconos con significado y foco. Lo desactivado no cuenta.
 
 ## Lo que hoy no cumple
 
