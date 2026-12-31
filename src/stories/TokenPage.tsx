@@ -1,7 +1,7 @@
 // Piezas para montar las páginas de tokens de Storybook. No son componentes de la app.
 import { Unstyled } from '@storybook/addon-docs/blocks'
-import { useId, type CSSProperties, type ReactNode } from 'react'
-import { listTokens, primitive, toCss, type Token } from './tokens'
+import { Fragment, useId, type CSSProperties, type ReactNode } from 'react'
+import { listTokens, primitive, toCss, type SemanticToken, type Token } from './tokens'
 
 const { color, spacing, radius } = primitive
 const size = primitive['font-size']
@@ -98,20 +98,16 @@ export function Section({ title, description, level = 2, children }: SectionProp
   )
 }
 
-type TokenTableProps = {
+type TableProps = {
   /** Lo que lee un lector de pantalla para presentar la tabla. */
   label: string
-  /** Grupo de `primitive`. */
-  group: object
-  /** Ruta del grupo, como `color.brand`. */
-  path: string
-  /** Añade el valor en píxeles a las medidas en rem. */
-  showPixels?: boolean
-  /** Dibuja la muestra de cada token. */
-  children: (token: Token) => ReactNode
+  /** Títulos de las tres columnas. */
+  headers: [string, string, string]
+  /** Las filas. */
+  children: ReactNode
 }
 
-export function TokenTable({ label, group, path, showPixels, children }: TokenTableProps) {
+function Table({ label, headers, children }: TableProps) {
   const id = useId()
   return (
     <div style={styles.scroll} role="region" aria-labelledby={id} tabIndex={0}>
@@ -126,29 +122,94 @@ export function TokenTable({ label, group, path, showPixels, children }: TokenTa
         </colgroup>
         <thead>
           <tr>
-            {['Token', 'Valor', 'Muestra'].map((title) => (
+            {headers.map((title) => (
               <th key={title} scope="col" style={styles.head}>
                 {title}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>
-          {listTokens(group).map((token) => (
-            <tr key={token.name}>
-              <th scope="row" style={styles.cell}>
-                <span style={styles.value}>{path}.</span>
-                <span style={styles.name}>{token.name}</span>
-              </th>
-              <td style={{ ...styles.cell, ...styles.value }}>
-                {token.text}
-                {showPixels && ` (${parseFloat(token.css) * 16}px)`}
-              </td>
-              <td style={styles.cell}>{children(token)}</td>
-            </tr>
-          ))}
-        </tbody>
+        <tbody>{children}</tbody>
       </table>
     </div>
+  )
+}
+
+type TokenTableProps = {
+  /** Lo que lee un lector de pantalla para presentar la tabla. */
+  label: string
+  /** Grupo de `primitive`. */
+  group: object
+  /** Ruta del grupo, como `color.brand`. */
+  path: string
+  /** Añade el valor en píxeles a las medidas en rem. */
+  showPixels?: boolean
+  /** Dibuja la muestra de cada token. */
+  children: (token: Token) => ReactNode
+}
+
+export function TokenTable({ label, group, path, showPixels, children }: TokenTableProps) {
+  return (
+    <Table label={label} headers={['Token', 'Valor', 'Muestra']}>
+      {listTokens(group).map((token) => (
+        <tr key={token.name}>
+          <th scope="row" style={styles.cell}>
+            <span style={styles.value}>{path}.</span>
+            <span style={styles.name}>{token.name}</span>
+          </th>
+          <td style={{ ...styles.cell, ...styles.value }}>
+            {token.text}
+            {showPixels && ` (${parseFloat(token.css) * 16}px)`}
+          </td>
+          <td style={styles.cell}>{children(token)}</td>
+        </tr>
+      ))}
+    </Table>
+  )
+}
+
+type SemanticTableProps = {
+  /** Lo que lee un lector de pantalla para presentar la tabla. */
+  label: string
+  /** Una fila por muestra, con los tokens que usa. Casi siempre es uno. */
+  rows: SemanticToken[][]
+  /** Dibuja la muestra de cada fila. */
+  children: (...tokens: SemanticToken[]) => ReactNode
+}
+
+/** Tabla de tokens de `semantic`, con el primitivo al que apunta cada uno. */
+export function SemanticTable({ label, rows, children }: SemanticTableProps) {
+  return (
+    <Table label={label} headers={['Token', 'Apunta a', 'Muestra']}>
+      {rows.map((row) => (
+        <tr key={row[0].name}>
+          <th scope="row" style={styles.cell}>
+            {row.map(({ name }) => (
+              <div key={name} style={styles.name}>
+                {name.split('.').map((part, index) => (
+                  <Fragment key={index}>
+                    {index > 0 && '.'}
+                    <wbr />
+                    {part}
+                  </Fragment>
+                ))}
+              </div>
+            ))}
+            {row.length === 1 && <div style={styles.value}>{row[0].description}</div>}
+          </th>
+          <td style={{ ...styles.cell, ...styles.value }}>
+            {row.flatMap(({ name, primitives }) =>
+              primitives.map(({ piece, path }) => (
+                <div key={`${name}.${piece ?? ''}`}>
+                  {piece && `${piece}: `}
+                  {path}
+                </div>
+              )),
+            )}
+          </td>
+          <td style={styles.cell}>{children(...row)}</td>
+        </tr>
+      ))}
+    </Table>
   )
 }

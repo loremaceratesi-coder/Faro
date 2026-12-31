@@ -45,3 +45,57 @@ export function listTokens(group: object): Token[] {
       css: toCss(value),
     }))
 }
+
+export type SemanticToken = {
+  /** Ruta sin el nivel, como `color.text.neutral.default`. */
+  name: string
+  description: string
+  /** Los primitivos a los que apunta. Una sombra tiene varios, uno por pieza. */
+  primitives: { piece?: string; path: string }[]
+  /** Valor para usar en un estilo. */
+  css: string
+}
+
+type Node = { [key: string]: unknown }
+
+function find(path: string): Node {
+  return path.split('.').reduce<Node>((node, key) => {
+    if (!(key in node)) throw new Error(`No existe el token ${path}`)
+    return node[key] as Node
+  }, tokens)
+}
+
+const toPath = (alias: string) => alias.slice(1, -1)
+
+const resolve = (alias: string) => toCss(find(toPath(alias)).$value as TokenValue)
+
+function readSemantic(name: string, token: Node): SemanticToken {
+  const description = token.$description as string
+  const value = token.$value as string | Record<string, string>
+  if (typeof value === 'string') {
+    return { name, description, primitives: [{ path: toPath(value) }], css: resolve(value) }
+  }
+  const { offsetX, offsetY, blur, spread, color } = value
+  return {
+    name,
+    description,
+    primitives: Object.entries(value).map(([piece, alias]) => ({ piece, path: toPath(alias) })),
+    css: [offsetX, offsetY, blur, spread, color].map(resolve).join(' '),
+  }
+}
+
+/** Todos los tokens de una parte de `semantic`, como `color.text`, en el orden del archivo. */
+export function listSemantic(path: string): SemanticToken[] {
+  const walk = (name: string, node: Node): SemanticToken[] =>
+    '$value' in node
+      ? [readSemantic(name, node)]
+      : Object.entries(node)
+          .filter(([key]) => !key.startsWith('$'))
+          .flatMap(([key, child]) => walk(`${name}.${key}`, child as Node))
+  return walk(path, find(`semantic.${path}`))
+}
+
+/** El valor de un token de `semantic` para usarlo en un estilo. */
+export function semanticCss(name: string): string {
+  return readSemantic(name, find(`semantic.${name}`)).css
+}
