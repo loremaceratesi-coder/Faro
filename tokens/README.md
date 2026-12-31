@@ -32,7 +32,7 @@ Los colores de `semantic` y `component` siguen esta fórmula:
 [category].[element].[role].[modifier].[state]
 ```
 
-| Parte | Qué responde | Ejemplos | ¿Se escribe siempre? |
+| Parte | Qué responde | Valores | ¿Se escribe siempre? |
 | --- | --- | --- | --- |
 | `category` | ¿Qué tipo de valor es? | `color` | Sí |
 | `element` | ¿Qué se pinta? | `background`, `text`, `border`, `icon` | Sí |
@@ -40,7 +40,7 @@ Los colores de `semantic` y `component` siguen esta fórmula:
 | `modifier` | ¿Con cuánta fuerza? | `subtle`, `strong` | Solo si hace falta |
 | `state` | ¿En qué momento? | `default`, `hover`, `focus`, `disabled` | Sí. En reposo es `default` |
 
-Delante de la fórmula va el nivel. En `component` va también el nombre del componente, y el `role` es su variante:
+Delante de la fórmula va el nivel. En `component` va también el nombre del componente, y el `role` es su variante, como `primary`, en vez de un valor de la tabla:
 
 | Token | Se lee |
 | --- | --- |
@@ -57,9 +57,12 @@ Delante de la fórmula va el nivel. En `component` va también el nombre del com
 - **El `modifier` solo se escribe si cambia la fuerza:**
   - `subtle` es para los fondos suaves y para los textos e iconos de apoyo.
   - `strong` es para el texto que va sobre un fondo suave de color y para el borde que delimita un control.
-- **Antes de inventar una palabra**, se mira si ya hay una en la tabla o en `tokens.json` que signifique lo mismo.
 
 Los colores de `primitive` no usan la fórmula, porque todavía no tienen un uso: se nombran con su escala y su tono, como `color.brand.700`. La excepción es `color.white`, que no tiene escala ni tono. La fórmula tampoco se aplica a los demás tipos de token, como espaciados o textos.
+
+### Si falta un valor
+
+Las listas de valores de la tabla son las únicas que se usan. Si necesitas uno nuevo (por ejemplo, un `state` `selected`), no lo inventes en el token: añádelo primero a la tabla de este manual, con su explicación, en la misma PR. Así el vocabulario no se llena de sinónimos (`error` y `danger`, `muted` y `subtle`…).
 
 ## El formato DTCG
 
