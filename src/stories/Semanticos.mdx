@@ -1,0 +1,161 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { IconHeartbeat } from '@tabler/icons-react'
+import { Page, Section, SemanticTable } from './TokenPage'
+import { listSemantic, primitive, semanticCss, toCss } from './tokens'
+
+<Meta title="Fundamentos/Semánticos" />
+
+export const single = (path) => listSemantic(path).map((token) => [token])
+
+export const styles = Object.values(
+  Object.groupBy(listSemantic('typography'), ({ name }) => name.split('.')[1]),
+)
+
+export const statuses = ['info', 'success', 'warning', 'error']
+
+export const color = (name) => semanticCss(`color.${name}`)
+
+export const line = `${semanticCss('border-width.default')} solid ${color('border.neutral.default')}`
+
+export const Box = ({ style, children }) => (
+  <div
+    style={{
+      flex: 1,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: semanticCss('space.3xl'),
+      padding: semanticCss('space.sm'),
+      border: line,
+      borderRadius: semanticCss('radius.md'),
+      ...style,
+    }}
+  >
+    {children}
+  </div>
+)
+
+export const Row = ({ children }) => (
+  <div style={{ display: 'flex', gap: semanticCss('space.sm') }}>{children}</div>
+)
+
+{/* El texto que se lee bien sobre cada fondo. */}
+
+export const textOn = (background) => {
+  const [, , role, ...rest] = background.split('.')
+  if (rest.includes('disabled')) return color('text.neutral.disabled')
+  const inverted = role === 'neutral' ? rest.includes('inverted') : !rest.includes('subtle')
+  return color(`text.${role}.${inverted ? 'inverted.default' : 'default'}`)
+}
+
+{/* Los fondos sobre los que se usa cada texto o icono. */}
+
+export const backgroundsFor = (name) => {
+  const [, , role, ...rest] = name.split('.')
+  if (rest.includes('disabled')) return ['background.neutral.disabled']
+  if (rest.includes('inverted')) {
+    return [role === 'neutral' ? 'background.neutral.inverted.default' : `background.${role}.default`]
+  }
+  return ['background.neutral.default', `background.${role}.subtle.default`]
+}
+
+export const OnBackgrounds = ({ token, children }) => (
+  <Row>
+    {backgroundsFor(token.name).map((background) => (
+      <Box key={background} style={{ background: color(background), color: token.css }}>
+        {children}
+      </Box>
+    ))}
+  </Row>
+)
+
+<Page
+  title="Semánticos"
+  description="Los tokens que dicen para qué se usa cada valor. Cada uno apunta a un primitivo. Los componentes todavía no los usan."
+>
+  <Section title="Color">
+    <Section level={3} title="Fondos" description="Cada fondo, con el texto que le corresponde.">
+      <SemanticTable label="Colores de fondo" rows={single('color.background')}>
+        {({ name, css }) => <Box style={{ background: css, color: textOn(name) }}>Tu próxima cita</Box>}
+      </SemanticTable>
+    </Section>
+    <Section level={3} title="Textos" description="Cada texto, sobre los fondos en los que se usa.">
+      <SemanticTable label="Colores de texto" rows={single('color.text')}>
+        {(token) => <OnBackgrounds token={token}>Tu próxima cita</OnBackgrounds>}
+      </SemanticTable>
+    </Section>
+    <Section level={3} title="Iconos" description="Cada icono, sobre los fondos en los que se usa.">
+      <SemanticTable label="Colores de icono" rows={single('color.icon')}>
+        {(token) => (
+          <OnBackgrounds token={token}>
+            <IconHeartbeat aria-hidden="true" />
+          </OnBackgrounds>
+        )}
+      </SemanticTable>
+    </Section>
+    <Section level={3} title="Bordes" description="Los de estado, también sobre su fondo suave.">
+      <SemanticTable label="Colores de borde" rows={single('color.border')}>
+        {({ name, css }) => {
+          const role = name.split('.')[2]
+          const isFocus = role === 'focus'
+          const width = semanticCss(`border-width.${isFocus ? 'focus' : 'default'}`)
+          const border = `${width} solid ${css}`
+          return (
+            <Row>
+              <Box style={{ border }} />
+              {statuses.includes(role) && (
+                <Box style={{ border, background: color(`background.${role}.subtle.default`) }} />
+              )}
+            </Row>
+          )
+        }}
+      </SemanticTable>
+    </Section>
+  </Section>
+  <Section title="Tipografía" description="Cada estilo junta un tamaño, una altura de línea y un peso.">
+    <SemanticTable label="Estilos de texto" rows={styles}>
+      {(size, height, weight) => (
+        <div style={{ fontSize: size.css, lineHeight: height.css, fontWeight: weight.css }}>
+          Tu próxima cita es el martes
+        </div>
+      )}
+    </SemanticTable>
+  </Section>
+  <Section title="Espaciado">
+    <SemanticTable label="Espaciado" rows={single('space')}>
+      {({ css }) => (
+        <div style={{ width: css, height: semanticCss('space.lg'), background: color('background.brand.default') }} />
+      )}
+    </SemanticTable>
+  </Section>
+  <Section title="Radios">
+    <SemanticTable label="Radios" rows={single('radius')}>
+      {({ css }) => (
+        <div
+          style={{
+            width: semanticCss('space.4xl'),
+            height: semanticCss('space.4xl'),
+            borderRadius: css,
+            background: toCss(primitive.color.brand['200'].$value),
+          }}
+        />
+      )}
+    </SemanticTable>
+  </Section>
+  <Section title="Grosores de borde">
+    <SemanticTable label="Grosores de borde" rows={single('border-width')}>
+      {({ name, css }) => (
+        <Box style={{ border: `${css} solid ${color(name.endsWith('focus') ? 'border.focus.default' : 'border.neutral.strong.default')}` }} />
+      )}
+    </SemanticTable>
+  </Section>
+  <Section title="Sombras" description="Cada sombra se monta con piezas sueltas: desplazamiento, desenfoque y color.">
+    <SemanticTable label="Sombras" rows={single('elevation')}>
+      {({ css }) => (
+        <div style={{ padding: semanticCss('space.lg') }}>
+          <Box style={{ border: 'none', boxShadow: css, background: color('background.neutral.default') }} />
+        </div>
+      )}
+    </SemanticTable>
+  </Section>
+</Page>
