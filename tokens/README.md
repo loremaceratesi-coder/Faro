@@ -149,11 +149,16 @@ El fondo del botón principal, de abajo arriba. El nombre de `component` es un e
 
 ## Antes de añadir un token
 
-1. No existe ya otro que sirva para lo mismo.
-2. Está en el nivel que le toca y solo apunta al de abajo.
-3. Si es un color de `semantic` o `component`, su nombre sigue la fórmula.
-4. Tiene `$value` y `$description`, y su grupo tiene `$type`.
-5. Su alias lleva a un token que existe.
+Antes de abrir la PR, comprueba que:
+
+- [ ] No existe ya otro que sirva para lo mismo.
+- [ ] Está en el nivel que le toca: `primitive`, `semantic` o `component`.
+- [ ] Si es `primitive`, lleva el valor escrito. Si es `semantic` o `component`, es un alias al nivel de justo debajo.
+- [ ] Si es un color de `semantic` o `component`, su nombre sigue la fórmula. Cada parte usa un valor de la tabla, o la PR añade el valor nuevo a este manual. En `component`, la variante va en el lugar del `role`.
+- [ ] Tiene `$value` y `$description`, y la descripción explica para qué sirve.
+- [ ] Su grupo tiene `$type` y, si es un alias, coincide con el del token al que apunta.
+- [ ] El alias está escrito como `{ruta.del.token}`, con la ruta completa desde el nivel, y lleva a un token que existe.
+- [ ] Si es un color, cumple el contraste de WCAG 2.2 AA con los colores con los que se combina: 4,5:1 para texto, y 3:1 para texto grande, bordes de controles, iconos con significado y foco. Lo desactivado no cuenta.
 
 ## Lo que hoy no cumple
 
