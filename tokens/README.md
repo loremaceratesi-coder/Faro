@@ -40,7 +40,7 @@ Los colores de `semantic` y `component` siguen esta fórmula:
 | `modifier` | ¿Con cuánta fuerza? | `subtle`, `strong` | Solo si hace falta |
 | `state` | ¿En qué momento? | `default`, `hover`, `focus`, `disabled` | Sí. En reposo es `default` |
 
-Delante de la fórmula va el nivel. En `component` va también el nombre del componente, y el `role` es su variante, como `primary`, en vez de un valor de la tabla:
+Delante de la fórmula va el nivel. En `component` va también el nombre del componente, y la variante ocupa el lugar del `role`, como se explica en [Nivel component](#nivel-component):
 
 | Token | Se lee |
 | --- | --- |
@@ -59,6 +59,20 @@ Delante de la fórmula va el nivel. En `component` va también el nombre del com
   - `strong` es para el texto que va sobre un fondo suave de color y para el borde que delimita un control.
 
 Los colores de `primitive` no usan la fórmula, porque todavía no tienen un uso: se nombran con su escala y su tono, como `color.brand.700`. La excepción es `color.white`, que no tiene escala ni tono. La fórmula tampoco se aplica a los demás tipos de token, como espaciados o textos.
+
+### Nivel component
+
+Se escribe el nombre del componente delante y después la misma fórmula. En el lugar del `role` va la variante del componente, con el nombre que tenga en su prop `variant`:
+
+```text
+component.[componente].[category].[element].[variante].[modifier].[state]
+```
+
+Por ejemplo: `component.button.color.background.primary.hover` = `{semantic.color.background.action.hover}`.
+
+Si el componente no tiene variantes, como Input, se usa un `role` de la tabla.
+
+El nombre del componente va en minúsculas y, si tiene varias palabras, separado por guiones (`date-picker`).
 
 ### Si falta un valor
 
